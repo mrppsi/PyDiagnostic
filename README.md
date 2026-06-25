@@ -258,5 +258,5 @@ This project is distributed under the license specified in this repository.
 ---
 
 <p align="center">
-  Made with ❤️ using Python
+  Made with mrpps using Python
 </p>
