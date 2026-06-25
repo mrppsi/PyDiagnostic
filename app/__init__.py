@@ -1,0 +1,1 @@
+"""PyDiagnostic command line package."""
