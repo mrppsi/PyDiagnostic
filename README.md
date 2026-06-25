@@ -1,141 +1,223 @@
 <p align="center">
-  <img src="banner/pengu.png" alt="Pae Diagnostic" width="260">
+  <img src="banner/pengu.png" alt="PyDiagnostic Banner" width="260">
 </p>
 
-# Pae Diagnostic
+<h1 align="center">PyDiagnostic</h1>
 
-Pae Diagnostic es una herramienta de terminal para revisar el estado de un equipo y generar un reporte tecnico en PDF. Analiza sistema operativo, CPU, RAM, disco, red, servicios, logs y paquetes instalados para detectar alertas y proponer pasos concretos de correccion.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-blue" alt="Python">
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-green" alt="Platform">
+  <img src="https://img.shields.io/badge/Interface-CLI-orange" alt="CLI">
+  <img src="https://img.shields.io/badge/Status-Active-success" alt="Status">
+</p>
 
-La aplicacion ahora funciona solo en modo CLI. No incluye interfaz web.
+<p align="center">
+  A lightweight command-line diagnostic tool that analyzes your computer and generates professional PDF reports with detected issues, system information, and actionable recommendations.
+</p>
 
-## Que revisa
+---
 
-- Sistema operativo, usuario, equipo y version de Python
-- CPU, nucleos y carga actual
-- Memoria RAM y swap
-- Particiones de disco
-- Red, interfaces y prueba DNS
-- Servicios del sistema
-- Logs recientes
-- Paquetes instalados
-- Hallazgos con evidencia, solucion y pasos para el usuario
+## Overview
 
-## Requisitos
+PyDiagnostic helps users quickly identify common system problems related to hardware resources, storage, networking, services, and system logs without modifying any configuration on the machine.
 
-- Python 3.10 o superior
-- Linux o Windows
-- Dependencias del archivo `requirements.txt`
+Whether you're a student, home user, technician, or system administrator, PyDiagnostic provides a clear overview of system health and highlights potential issues before they become major problems.
 
-## Instalacion rapida
+---
 
-Entra al proyecto:
+## Features
+
+* Operating system and environment inspection
+* CPU information and usage analysis
+* Memory (RAM and Swap) monitoring
+* Disk and partition overview
+* Network interface and DNS checks
+* System service inspection
+* Recent log analysis
+* Installed package inventory
+* Automatic issue detection
+* PDF report generation with recommendations
+
+---
+
+## What Does It Check?
+
+| Category | Information                                        |
+| -------- | -------------------------------------------------- |
+| System   | OS version, hostname, current user, Python version |
+| CPU      | Model, cores, threads, and current load            |
+| Memory   | RAM and swap usage                                 |
+| Storage  | Partitions, disk usage, and available space        |
+| Network  | Interfaces, connectivity, and DNS resolution       |
+| Services | Running and failed services                        |
+| Logs     | Recent system events and warnings                  |
+| Packages | Installed software inventory                       |
+
+---
+
+## Use Cases
+
+PyDiagnostic can be useful for:
+
+* Troubleshooting slow computers
+* Performing preventive maintenance
+* Generating technical reports
+* Assisting IT support tasks
+* Collecting diagnostic information before requesting help
+* Auditing system health on personal or work machines
+* Diagnosing workstation or server environments
+* Creating reports for clients or technical documentation
+
+---
+
+## Requirements
+
+* Python 3.10 or newer
+* Linux or Windows
+* Dependencies listed in `requirements.txt`
+
+---
+
+## Installation
+
+Clone the repository:
 
 ```bash
-cd /home/mrpps/pydiagnostic
+git clone https://github.com/mrppsi/PyDiagnostic.git
+cd PyDiagnostic
 ```
 
-Crea el entorno virtual:
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activalo en Linux:
+Activate it on Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-Activalo en Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Instala dependencias:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Uso en terminal
+---
 
-Ejecuta:
+## Usage
+
+Run the application:
 
 ```bash
 python run.py
 ```
 
-Tambien puedes usar los alias antiguos; ambos abren el mismo menu CLI:
+Legacy aliases are also supported:
 
 ```bash
 python run.py --cli
 python run.py --terminal
 ```
 
-Menu principal:
+Example menu:
 
 ```text
-Pae Diagnostic
-1. Ejecutar diagnostico
-2. Ver resumen
-3. Generar reporte PDF
-4. Salir
-Selecciona una opcion:
+PyDiagnostic
+1. Run Diagnostic
+2. View Summary
+3. Generate PDF Report
+4. Exit
 ```
 
-## Reporte PDF
+---
 
-Los reportes se guardan en:
-
-```text
-reports/
-```
-
-Ejemplo:
-
-```text
-reports/diagnostico_sistema_0a20305495.pdf
-```
-
-El PDF incluye:
-
-- Portada de presentacion con el pingüino de Pae Diagnostic.
-- Errores o alertas detectadas, ordenadas por prioridad.
-- Evidencia, solucion requerida y pasos exactos para el usuario.
-- Recomendaciones preventivas.
-- Diagnostico visual breve del computador y sus componentes.
-- Detalles tecnicos de sistema, disco, servicios y logs.
-
-## Problemas comunes
-
-### PermissionError al crear reports
-
-Si aparece un error parecido a este:
-
-```text
-PermissionError: [Errno 13] Permission denied: /home/mrpps/pydiagnostic/reports
-```
-
-Corrige el propietario del proyecto:
-
-```bash
-sudo chown -R "$USER:$USER" /home/mrpps/pydiagnostic
-```
-
-Despues ejecuta otra vez:
+## Example Workflow
 
 ```bash
 python run.py
 ```
 
-### Faltan permisos para logs
+1. Run a full system diagnostic.
+2. Review the findings and detected warnings.
+3. Generate a PDF report.
+4. Save or share the report for troubleshooting and documentation.
 
-En Linux, algunos datos de `journalctl` o `dmesg` pueden salir incompletos si no tienes permisos. El diagnostico continua y marca esos datos como no disponibles.
+---
 
-### Faltan dependencias
+## PDF Reports
 
-Asegurate de activar el entorno virtual antes de ejecutar:
+Generated reports are stored in:
+
+```text
+reports/
+```
+
+Example:
+
+```text
+reports/system_diagnostic_0a20305495.pdf
+```
+
+Each report includes:
+
+* Cover page
+* System overview
+* Detected issues ordered by priority
+* Technical evidence
+* Recommended solutions
+* Step-by-step corrective actions
+* Preventive recommendations
+* Hardware and software summary
+* Service analysis
+* Log analysis
+
+---
+
+## Common Issues
+
+### PermissionError When Creating Reports
+
+Example:
+
+```text
+PermissionError: [Errno 13] Permission denied
+```
+
+Linux fix:
+
+```bash
+sudo chown -R "$USER:$USER" .
+```
+
+Then run:
+
+```bash
+python run.py
+```
+
+### Missing Log Permissions
+
+Some Linux distributions restrict access to commands such as:
+
+```bash
+journalctl
+dmesg
+```
+
+If access is limited, PyDiagnostic continues running and marks unavailable information accordingly.
+
+### Missing Dependencies
+
+Ensure the virtual environment is activated before installing packages:
 
 ```bash
 source .venv/bin/activate
@@ -143,18 +225,38 @@ pip install -r requirements.txt
 python run.py
 ```
 
-## Comandos utiles
+---
 
-Probar que el codigo compila:
+## Useful Commands
+
+Verify that the source code compiles:
 
 ```bash
 python -m compileall app run.py
 ```
 
-Ejecutar Pae Diagnostic:
+Run the application:
 
 ```bash
 python run.py
 ```
 
-Pae Diagnostic no cambia configuraciones del sistema. Solo lee informacion local y genera un PDF para ayudarte a decidir que revisar.
+---
+
+## Privacy & Safety
+
+PyDiagnostic does not modify system settings.
+
+The application only reads local system information and generates diagnostic reports to help users make informed maintenance and troubleshooting decisions.
+
+---
+
+## License
+
+This project is distributed under the license specified in this repository.
+
+---
+
+<p align="center">
+  Made with ❤️ using Python
+</p>
